@@ -1,101 +1,211 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-	<title>Periodic Table</title>
-	<style>
-		table {
-			border-collapse: collapse;
-		}
-
-		th,
-		td {
-			border: 1px solid black;
-			padding: 10px;
-			text-align: center;
-		}
-
-		th {
-			background-color: #ccc;
-		}
-
-		td {
-			background-color: #f9f9f9;
-			transition: background-color 0.3s;
-		}
-
-		td:hover {
-			background-color: #e0e0e0;
-		}
-	</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Periodic Table</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 24px;
+      color: #111;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f4f4;
+    }
+    h1 {
+      margin: 0 0 20px;
+      font-size: 1.6rem;
+      font-weight: 600;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      padding: 2px 2px 12px;
+    }
+    .periodic-table {
+      display: grid;
+      grid-template-columns: repeat(18, 76px);
+      grid-template-rows: repeat(7, 88px);
+      gap: 5px;
+      width: max-content;
+    }
+    .element, .empty {
+      min-width: 0;
+      border: 1px solid #c9c9c9;
+      border-radius: 3px;
+      background: #fff;
+    }
+    .element {
+      padding: 5px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      text-align: center;
+    }
+    .number {
+      position: absolute;
+      top: 4px;
+      left: 5px;
+      font-size: 10px;
+    }
+    .symbol {
+      font-size: 25px;
+      line-height: 1.1;
+      font-weight: 600;
+    }
+    .name {
+      margin-top: 3px;
+      font-size: 10px;
+    }
+    .weight {
+      margin-top: 3px;
+      font-size: 9px;
+      color: #444;
+    }
+    .series-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    @media (max-width: 700px) {
+      body { margin: 14px; }
+    }
+  </style>
 </head>
-
 <body>
-	<table>
-		<tr>
-			<th>Atomic Number</th>
-			<th>Element</th>
-			<th>Symbol</th>
-			<th>State(room temp)</th>
-			<th>Group</th>
-			<th>Period</th>
-			<th>Weight (u)</th>
-		</tr>
-		<tr>
-			<td>1</td>
-			<td>Hydrogen</td>
-			<td>H</td>
-			<td>Gas</td>
-			<td>1</td>
-			<td>1</td>
-			<td>1.0080</td>
-		</tr>
-		<tr>
-			<td>2</td>
-			<td>Helium</td>
-			<td>He</td>
-			<td>Gas</td>
-			<td>18</td>
-			<td>1</td>
-			<td>4.002602</td>
-		</tr>
-		<tr>
-			<td>3</td>
-			<td>Lithium</td>
-			<td>Li</td>
-			<td>Solid</td>
-			<td>1</td>
-			<td>2</td>
-			<td>6.94</td>
-		</tr>
-		<tr>
-			<td>4</td>
-			<td>Beryllium</td>
-			<td>Be</td>
-			<td>Solid</td>
-			<td>2</td>
-			<td>2</td>
-			<td>9.0121831</td>
-		</tr>
-		<tr>
-			<td>5</td>
-			<td>Boron</td>
-			<td>B</td>
-			<td>Solid</td>
-			<td>13</td>
-			<td>2</td>
-			<td>10.81</td>
-		</tr>
-		<tr>
-			<td>6</td>
-			<td>Carbon</td>
-			<td>C</td>
-			<td>Solid</td>
-			<td>14</td>
-			<td>2</td>
-			<td>12.011</td>
-		</tr>
-	</table>
+  <h1>Periodic Table</h1>
+  <div class="table-wrap">
+    <main class="periodic-table" aria-label="Periodic table with the first six elements and barium and radium shown">
+      <div class="element"><span class="number">1</span><span class="symbol">H</span><span class="name">Hydrogen</span><span class="weight">1.0080</span></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="element"><span class="number">2</span><span class="symbol">He</span><span class="name">Helium</span><span class="weight">4.002602</span></div>
+      <div class="element"><span class="number">3</span><span class="symbol">Li</span><span class="name">Lithium</span><span class="weight">6.94</span></div>
+      <div class="element"><span class="number">4</span><span class="symbol">Be</span><span class="name">Beryllium</span><span class="weight">9.0121831</span></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="element"><span class="number">5</span><span class="symbol">B</span><span class="name">Boron</span><span class="weight">10.81</span></div>
+      <div class="element"><span class="number">6</span><span class="symbol">C</span><span class="name">Carbon</span><span class="weight">12.011</span></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="element"><span class="number">56</span><span class="symbol">Ba</span><span class="name">Barium</span><span class="weight">137.327</span></div>
+      <div class="series-label">57–71</div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="element"><span class="number">88</span><span class="symbol">Ra</span><span class="name">Radium</span><span class="weight">226</span></div>
+      <div class="series-label">89–103</div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+      <div class="empty" aria-hidden="true"></div>
+    </main>
+  </div>
 </body>
-
 </html>
